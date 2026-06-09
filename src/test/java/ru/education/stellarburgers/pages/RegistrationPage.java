@@ -1,4 +1,4 @@
-package ru.education.stellarburgers;
+package ru.education.stellarburgers.pages;
 
 import com.codeborne.selenide.SelenideElement;
 
@@ -14,6 +14,7 @@ public class RegistrationPage {
     private final SelenideElement registrationButton = $x("//button[contains(text(),'Зарегистрироваться')]");
     private final SelenideElement passwordError = $(".input__error");
     private static final String INCORRECT_PASSWORD_ERROR = "Некорректный пароль";
+    private final SelenideElement linkEntry =$x("//a[contains(text(),'Войти')]");
 
     public void setName(String name) {
         nameField.setValue(name);
@@ -29,6 +30,10 @@ public class RegistrationPage {
 
     public void clickRegistration() {
         registrationButton.click();
+    }
+
+    public void clickEntryLink(){
+        linkEntry.click();
     }
 
     public void quickRegistration(String name, String email, String password) {

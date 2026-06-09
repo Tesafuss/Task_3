@@ -1,0 +1,37 @@
+package ru.education.stellarburgers.pages;
+
+import com.codeborne.selenide.SelenideElement;
+
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$x;
+
+public class LoginPage {
+    private final SelenideElement buttonEntry = $x("//button[contains(text(),'Войти')]");
+    private final SelenideElement emailField = $x("//label[contains(text(),'Email')]/following-sibling::input");
+    private final SelenideElement passwordField = $x("//label[contains(text(),'Пароль')]/following-sibling::input");
+
+    public void checkEntryButton(){
+        buttonEntry.shouldBe(visible);
+    }
+
+    public void setEmail(String email){
+        emailField.setValue(email);
+    }
+
+    public void setPassword(String password){
+        passwordField.setValue(password);
+    }
+
+    public void clickEntry(){
+        buttonEntry.click();
+    }
+
+    public void quickEntry(String email, String password){
+        setEmail(email);
+        setPassword(password);
+        clickEntry();
+    }
+
+
+
+}
